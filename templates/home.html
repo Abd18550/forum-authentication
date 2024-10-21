@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/static/styles.css">
+    <link rel="stylesheet" href="/static/hamburger.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <title>Home</title>
+</head>
+
+<body>
+
+    <div class="menu-wrap">
+        <input type="checkbox" class="toggler">
+        <div class="hamburger">
+            <div>
+            </div>
+        </div>
+        <div class="menu">
+            <div>
+                <div>
+                    <ul>
+                        <img src="{{if .ProfileImg}}
+                            data:image/jpeg;base64,{{.ProfileImg}}
+                            {{else}}
+                            https://cdn-icons-png.flaticon.com/512/3135/3135768.png
+                            {{end}}">
+                        <li> <a href="/home">Home</a> </li>
+                        {{if .Username}}
+                        <li> <a href="/MyPosts">My Posts</a> </li>
+                        <li> <a href="/MyLikedPosts">My Liked Posts</a> </li>
+                        <li> <a href="/logout">Logout</a> </li>
+                        {{else}}
+                        <li> <a href="/login">Login</a> </li>
+                        {{end}}
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    <nav class="navbar">
+        <div class="navbar-content">
+            {{if .Username}}
+            <h1 class="username">
+                <img src="{{if .ProfileImg}}
+                data:image/jpeg;base64,{{.ProfileImg}}
+                {{else}}
+                https://cdn-icons-png.flaticon.com/512/3135/3135768.png
+                {{end}}">
+                {{.Username}}
+            </h1>
+            {{else}}
+            <h1 class="username">Welcome to the Blog</h1>
+            {{end}}
+        </div>
+    </nav>
+    <div class="sidenav">
+        <button class="dropdown-btn">Categories
+            <i class="fa fa-caret-down"></i>
+        </button>
+        <div class="dropdown-container">
+            {{range .Categories}}
+            <a href="/Categories?category={{.}}">
+                {{.}}
+            </a>
+            {{end}}
+        </div>
+    </div>
+
+    <!--------------------------------------------------------------------- Create Post --------------------------------------------------------------------->
+    <div class="container">
+        <div class="post-form">
+            {{if $.Username}}
+            <h2>Create a Post</h2>
+            <form action="/create-post" method="POST" enctype="multipart/form-data">
+                <input type="text" name="title" placeholder="Post Title" required>
+                <textarea name="content" placeholder="Post Content" required></textarea>
+                <select id="category" name="category" required>
+                    <option value="">Select a category</option>
+                    {{range .Categories}}
+                    <option value="{{.}}">{{.}}</option>
+                    {{end}}
+                </select><br>
+                <div id="image-preview">
+                    <img id="img" src="#" alt="Image Preview"
+                        style="display:none; width: 600px; height: 350px; border-radius: 20px; padding-bottom: 20px;" />
+                </div>
+                <div class=" submit-upload-container">
+                    <button type="submit" class="submit-btn">Submit</button>
+                    <div class="upload-image-container">
+                        <input type="file" id="image" name="image" accept=".jpeg, .jpg, .png, .gif"
+                            onchange="previewImage(event)">
+                        <i class="fas fa-upload"></i>
+                        <span>Choose a picture</span>
+                    </div>
+                </div>
+            </form>
+            {{else}}
+            <a href="/login" class="login-post">You have to login to create a post</a>
+            {{end}}
+        </div>
+    </div>
+    <!--------------------------------------------------------------------- Post --------------------------------------------------------------------->
+    <div class="posts">
+        <h2>All Posts</h2>
+        {{if .Posts}}
+        {{range .Posts}}
+        <div class="post">
+            <div>
+                <div class="post-header">
+                    <div class="post-id">
+                        <span>
+                            {{if .ProfileImage}}
+                            <img src="data:image/png;base64,{{.ProfileImage}}" alt="Profile Image" />
+                            {{else}}
+                            <img src="https://cdn-icons-png.flaticon.com/512/3135/3135768.png"
+                                alt="Default Profile Image" />
+                            {{end}}
+                        </span>
+                        <span class="username">{{.Username}} <span
+                                class="created-at">{{ .CreatedAt.Format "2006-01-02 15:04:05" }}</span></span>
+                    </div>
+                    {{if eq .Username $.Username}}
+                    <form action="/delete-post" method="POST" class="delete-form">
+                        <input type="hidden" name="post_id" value="{{.ID}}">
+                        <button type="submit" class="delete-button" aria-label="Delete Post">
+                            <i class="fas fa-trash-alt"></i>
+                        </button>
+                    </form>
+                    {{end}}
+                </div>
+                <div class="post-category">
+                    <span class="category">{{.Category}}</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <h3>Title: {{.Title}}</h3>
+                <input type="checkbox" class="read-more-toggle" id="toggle-{{.ID}}">
+                <p class="content" id="content-{{.ID}}">{{.Content}}</p>
+                {{if gt (len .Content) 300}}
+                <label for="toggle-{{.ID}}" class="read-more-label" data-expanded-text="Read Less"
+                    data-collapsed-text="Read More">
+                </label>
+                {{end}}
+            </div>
+            <div class="post-img">
+                {{if .Image}}
+                <img src="data:image/jpeg;base64,{{.Image}}">
+                {{end}}
+            </div>
+            <div class="like-section">
+                <form action="/toggle-like-post" method="POST">
+                    <input type="hidden" name="post_id" value="{{.ID}}">
+                    <button type="submit" class="like-btn">
+                        <i class="fa {{if .UserLiked}}fa-solid fa-thumbs-up{{else}}fa-regular fa-thumbs-up{{end}}"></i>
+                    </button>
+                </form>
+                <span class="like-count">{{.LikeCount}}</span>
+            </div>
+
+            <!--------------------------------------------------------------------- Comments --------------------------------------------------------------------->
+
+            <div class="comments">
+                <input type="checkbox" id="toggle-comments-{{.ID}}">
+
+                <label for="toggle-comments-{{.ID}}">
+                    <h4>Comments</h4>
+                </label>
+
+                <div class="comments-list">
+                    {{range .Comments}}
+                    <div class="comment">
+                        <div class="post-header">
+                            <span class="username">{{.Username}} <span
+                                    class="created-at">{{ .CreatedAt.Format "2006-01-02 15:04:05" }}</span></span>
+
+                            {{if eq .Username $.Username}}
+                            <form action="/delete-comment" method="POST" class="delete-form">
+                                <input type="hidden" name="comment_id" value="{{.ID}}">
+                                <button type="submit" class="delete-button" aria-label="Delete Comment">
+                                    <i class="fas fa-trash-alt"></i>
+                                </button>
+                            </form>
+                            {{end}}
+                        </div>
+                        <p>{{.Content}}</p>
+                        <div class="like-section">
+                            <form action="/toggle-like-comment" method="POST">
+                                <input type="hidden" name="comment_id" value="{{.ID}}">
+                                <button type="submit" class="like-btn">
+                                    <i
+                                        class="fa {{if .UserLiked}}fa-solid fa-thumbs-up{{else}}fa-regular fa-thumbs-up{{end}}"></i>
+                                </button>
+                            </form>
+                            <span class="like-count">{{.LikeCount}}</span>
+                        </div>
+                    </div>
+
+                    {{end}}
+
+                    {{if $.Username}}
+                    <form class="comments-form" action="/create-comment" method="POST">
+                        <textarea name="content" placeholder="Add a comment..." required></textarea>
+                        <input type="hidden" name="post_id" value="{{.ID}}">
+                        <button type="submit">Submit</button>
+                    </form>
+                    {{end}}
+                </div>
+            </div>
+
+        </div>
+        {{end}}
+        {{else}}
+        <p>No posts yet.</p>
+        {{end}}
+    </div>
+    <script src="/static/script.js"></script>
+</body>
+
+</html>

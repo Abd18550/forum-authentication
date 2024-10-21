@@ -1,0 +1,586 @@
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #222; 
+  color: #ffffff;
+  margin: 0;
+  padding: 0;
+}
+
+.container {
+  width: 100%;
+  max-width: 750px;
+  margin: 50px auto;
+  padding: 20px;
+  background-color: #222; 
+  border-radius: 8px;
+}
+
+h1,
+h2 {
+  text-align: center;
+  color: #ffffff; 
+}
+
+button {
+  padding: 10px;
+  background-color: #ff0000; 
+  color: white;
+  font-size: 18px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s; 
+}
+
+button:hover {
+  background-color: transparent;
+  outline: none; 
+  box-shadow: none; 
+}
+
+a {
+  color: #ff0000; 
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* Navbar */
+.navbar {
+  position: sticky;
+  top: 0;
+  background-color: #222; 
+  padding: 20px;
+  border: 2px solid #333; 
+  border-left: none;
+}
+
+.navbar .username {
+  color: #ffffff; 
+  font-size: 18px;
+  margin: 0;
+  display: flex;
+    align-items: center;
+}
+
+.navbar-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.navbar-content img {
+  width: 50px;
+  height: 50px; 
+  border-radius: 50%; 
+  margin-right: 5px; 
+  transition: transform 0.3s; 
+}
+
+.navbar-content img:hover {
+  transform: scale(1.1); 
+}
+
+.login-post {
+  color: #ffffff; 
+  text-align: center;
+}
+/* profile-picture */
+.menu img{
+  border-radius: 50%;
+  border: 2px solid #ff0000; 
+  width: 175px;
+  height:  175px;
+}
+/* post form */
+.post-form {
+  background-color: #222;
+  padding: 20px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 4px rgba(255, 0, 0, 0.1); 
+  display: flex;
+  flex-direction: column;
+  transition: background-color 0.3s, transform 0.3s; 
+}
+.post-form:hover {
+  background-color: #3d3b3b;
+  border: 1px solid #cccccc;
+  transform: scale(1.02); 
+}
+.post-form h2 {
+  margin-bottom: 15px;
+  font-size: 24px;
+  color: #ffffff; 
+}
+
+.post-form input[type="text"],
+.post-form textarea {
+  width:97%;
+  padding: 10px;
+  margin-bottom: 15px;
+  border: 1px solid #ff0000; 
+  border-radius: 5px;
+  background-color: #222; 
+  color: #ffffff;
+  resize: none;
+}
+
+.post-form button {
+  background-color: #ff0000; 
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.post-form button:hover {
+  background-color: #cc0000; 
+}
+
+form button {
+  background-color: #ff0000; 
+  color: white;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 5px;
+  font-size: 16px;
+}
+
+.post-form select {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #ff0000; 
+    border-radius: 5px;
+    background-color: #222; 
+    color: #ffffff; 
+}
+
+.post-form select option {
+    background-color: #333; 
+    color: #ffffff; 
+}
+
+.post-form select:focus {
+    outline: none;
+    border-color: #cc0000; 
+}
+
+.submit-upload-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.upload-image-container {
+  position: relative;
+  display: inline-block;
+}
+
+.upload-image-container input[type="file"] {
+  opacity: 0;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+
+.upload-image-container i {
+  font-size: 24px;
+  color: #ff0000;
+  margin-right: 10px;
+}
+
+.upload-image-container span {
+  font-size: 16px;
+  color: #ff0000;
+}
+
+.upload-image-container:hover i {
+  color: #f37272;
+}
+
+.upload-image-container:hover span {
+  color: #f37272;
+}
+
+/* Post Styles */
+.post {
+  border: 1px solid #333; 
+  border-radius: 10px;
+  padding: 15px;
+  margin-bottom: 20px;
+  background-color: #222;
+  transition: background-color 0.3s, transform 0.3s; 
+  box-shadow: 0 2px 5px rgba(255, 0, 0, 0.1);
+}
+.post:hover {
+  background-color: #3d3b3b;  
+  border: 1px solid #cccccc; 
+  transform: scale(1.02); 
+}
+.post-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.post-header img {
+  width: 50px;
+  height: 50px; 
+  border-radius: 50%; 
+  margin-right: 5px; 
+  transition: transform 0.3s; 
+}
+
+.post-header img:hover {
+  transform: scale(1.1); 
+}
+
+.post-id{
+  display: flex;
+  align-items: center;
+}
+.post-category {
+  margin-top: -10px; 
+}
+
+.post-category .category {
+  font-size: 12px; 
+  color: #aaaaaa; 
+}
+
+.created-at {
+  font-size: 12px;
+  color: #cccccc;
+}
+
+/* Post Styles */
+.posts {
+  margin-top: 40px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.post-header .username {
+  font-size: 20px;
+  font-weight: bold;
+  color: #ff0000; 
+  margin-bottom: 5px; 
+}
+
+.post-header .created-at {
+  font-size: 14px;
+  color: #cccccc; 
+}
+
+.post-header .category {
+  font-size: 12px; 
+  color: #aaaaaa; 
+  margin-top: 3px;
+}
+
+.post-content h3 {
+  font-size: 20px;
+  font-weight: bold;
+  color: #ffffff;
+  margin-bottom: 10px;
+}
+/* post-img */
+.post-img{
+  display: flex;
+  justify-content: center;
+}
+.post-img img{
+  border-radius: 10px;
+  padding-top: 10px;
+  justify-content: center;
+  width: 600px;
+    height: 350px;
+    border-radius: 20px;
+}
+
+/* Comment Section */
+.comment {
+  margin-top: 10px;
+  padding: 10px;
+  background-color: #222; 
+  border: 1px solid #444;   
+  transition: background-color 0.3s, transform 0.3s;   
+  border-radius: 20px;
+}
+.comment:hover {
+  transform: scale(1.02); 
+}
+.comment .username {
+  font-weight: bold;
+  font-size: 14px;
+  color: #ff0000; 
+}
+
+.comment p {
+  margin: 5px 0;
+  color: #ffffff; 
+  font-size: 14px;
+  text-align: left;
+}
+
+.comment .created-at {
+  font-size: 12px;
+  color: #cccccc; 
+}
+.comments{
+  padding-top: 15px;
+}
+.comments-form textarea {
+  width: 95%;
+  padding: 10px;
+  margin: 10px 0;
+  border: 1px solid #ff0000; 
+  border-radius: 5px;
+  background-color: #222; 
+  color: #ffffff; 
+  resize: none;
+}
+
+.comments-form button {
+  background-color: #ff0000; 
+  color: white;
+  padding: 10px 15px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.comments-form button:hover {
+  background-color: #cc0000;
+}
+.comments-section {
+  margin-top: 20px;
+  border-top: 1px solid #333; 
+  padding-top: 15px;
+}
+
+.comment-username {
+  font-weight: bold;
+  color: #ff0000; 
+}
+
+.comment-form {
+  display: flex;
+  flex-direction: column;
+  margin-top: 15px;
+}
+
+.comment-form textarea {
+  padding: 10px;
+  border: 1px solid #ff0000; 
+  border-radius: 5px;
+  resize: none;
+  background-color: #222; 
+  color: #ffffff; 
+  resize: none;
+}
+
+.comment-form button {
+  margin-top: 10px;
+  padding: 10px;
+  border: none;
+  border-radius: 5px;
+  background-color: #ff0000; 
+  color: white;
+  cursor: pointer;
+}
+
+.comment-form button:hover {
+  background-color: #cc0000; 
+}
+
+.comment-button {
+  margin-top: 10px;
+  padding: 10px;
+  border: none;
+  border-radius: 5px;
+  background-color: #ff0000; 
+  color: white;
+  cursor: pointer;
+}
+
+.comment-button:hover {
+  background-color: #cc0000; 
+}
+
+.delete-button {
+  background: transparent;
+  border: none;
+  color: #ff0000; 
+  cursor: pointer;
+  font-size: 16px; 
+}
+
+.delete-button:hover {
+  opacity: 0.8;/
+}
+
+.comments h4 {
+  cursor: pointer;
+  color: #ff0000; 
+  font-size: 18px;
+  margin: 0;
+  padding-bottom: 10px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.comments h4::after {
+  content: "▼";
+  font-size: 14px;
+  color: #ff0000; 
+  transition: transform 0.3s ease;
+}
+
+.comments input[type="checkbox"] {
+  display: none;
+}
+
+.comments input[type="checkbox"]:checked ~ .comments-list {
+  max-height: 1000px;
+  opacity: 1;
+  visibility: visible;
+}
+
+.comments input[type="checkbox"]:checked + h4::after {
+  transform: rotate(180deg);
+}
+
+.comments .comments-list {
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+}
+/* sidenav */
+.sidenav {
+  height: 100%;
+  width: 200px;
+  position: fixed;
+  left: 0;
+  background-color: #222;
+  overflow-x: hidden;
+  padding-top: 20px;
+  border: 2px solid #333; 
+  border-top: none;
+  border-left: none;
+}
+
+.sidenav a, .dropdown-btn {
+  padding: 6px 8px 6px 16px;
+  text-decoration: none;
+  font-size: 20px;
+  color: #fff;
+  display: block;
+  border: none;
+  background: none;
+  width:100%;
+  text-align: left;
+  cursor: pointer;
+  outline: none;
+}
+
+.sidenav a:hover, .dropdown-btn:hover, .dropdown-container button:hover  {
+  color: #8b8888;
+}
+
+.dropdown-container button {
+  text-align: left;
+  margin-left: 10px;
+  color: #fff;
+}
+
+.dropdown-container {
+  display: none;
+  padding-left: 8px;
+}
+
+.fa-caret-down {
+  float: right;
+  padding-right: 8px;
+}
+
+.like-section {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-top: 20px;
+}
+
+.like-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  font-size: 24px;
+}
+
+.like-btn i {
+  color: #ff0000;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.like-btn:hover i {
+  color: #cc0000;
+  transform: scale(1.1);
+}
+
+.like-count {
+  font-size: 16px;
+  color: #ffffff;
+  font-weight: bold;
+}
+/* read more section */
+.post-content .content {
+  max-height: 4.5em; 
+  overflow: hidden;
+  display: -webkit-box;
+  line-clamp: 3;
+  -webkit-box-orient: vertical;
+}
+
+.read-more-toggle {
+  display: none;
+}
+
+.read-more-label {
+  display: block;
+  color: gray;
+  cursor: pointer;
+  margin-top: 5px;
+  font-size: 0.7em; 
+  font-weight: bold;
+  text-align: right; 
+  visibility: visible;
+}
+
+.read-more-toggle:checked ~ .content {
+  max-height: 100%; 
+  line-clamp: unset; 
+}
+
+.read-more-toggle:checked ~ .read-more-label::before {
+  content: attr(data-expanded-text); 
+}
+
+.read-more-toggle:not(:checked) ~ .read-more-label::before {
+  content: attr(data-collapsed-text); 
+}
+
+
+
