@@ -1,7 +1,6 @@
 package main
 
 import (
-	"fmt"
 	"io"
 	"net/http"
 )
@@ -16,10 +15,10 @@ func createPost(w http.ResponseWriter, r *http.Request) {
 
 	file, fileHeader, err := r.FormFile("image")
 	if err == nil {
-		if fileHeader.Size > 20*1024*1024 { 
-            http.Error(w, "File size exceeds the limit of 20 MB", http.StatusBadRequest)
-            return
-        }
+		if fileHeader.Size > 20*1024*1024 {
+			http.Error(w, "File size exceeds the limit of 20 MB", http.StatusBadRequest)
+			return
+		}
 		defer file.Close()
 		imageBytes, err = io.ReadAll(file)
 		if err != nil {
@@ -30,7 +29,7 @@ func createPost(w http.ResponseWriter, r *http.Request) {
 
 	var userID int
 	db.QueryRow("SELECT id FROM users WHERE username = ?", sessions[cookie.Value]).Scan(&userID)
-	fmt.Println(sessions[cookie.Value])
+	// fmt.Println(sessions[cookie.Value])
 	db.Exec("INSERT INTO posts (user_id, title, content, category, image) VALUES (?, ?, ?, ?, ?)", userID, title, content, category, imageBytes)
 
 	http.Redirect(w, r, "/home", http.StatusSeeOther)

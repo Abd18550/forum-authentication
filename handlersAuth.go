@@ -16,8 +16,8 @@ import (
 var (
 	googleOauthConfig = oauth2.Config{
 		RedirectURL:  "http://localhost:3000/auth/google/callback",
-		ClientID:     "1091640840866-1b319f8u1liqi9mnugu2hgt7atvfrtrj.apps.googleusercontent.com", // Replace with your actual Client ID
-		ClientSecret: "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",                                       // Replace with your actual Client Secret
+		ClientID:     "1091640840866-1b319f8u1liqi9mnugu2hgt7atvfrtrj.apps.googleusercontent.com",
+		ClientSecret: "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",
 		Scopes:       []string{"email", "profile"},
 		Endpoint:     google.Endpoint,
 	}
@@ -152,21 +152,43 @@ func googleCallback(w http.ResponseWriter, r *http.Request) {
 	defer response.Body.Close()
 
 	var user struct {
-		Email string `json:"email"`
-		Name  string `json:"name"`
+		Email   string `json:"email"`
+		Name    string `json:"name"`
+		Picture string `json:"picture"`
 	}
+
 	if err := json.NewDecoder(response.Body).Decode(&user); err != nil {
 		http.Redirect(w, r, "/", http.StatusTemporaryRedirect)
 		return
 	}
 
-	// Insert or update user in the database
-	_, err = db.Exec(`INSERT INTO users (email, username, provider) VALUES (?, ?, 'google')
-                      ON CONFLICT(email) DO UPDATE SET username = ?`, user.Name,user.Email, user.Name)
+	imageResponse, err := http.Get(user.Picture)
 	if err != nil {
-		log.Println(err)
+		log.Println("Error fetching profile image:", err)
+		http.Redirect(w, r, "/", http.StatusTemporaryRedirect)
+		return
+	}
+	defer imageResponse.Body.Close()
+
+	imageBytes, err := io.ReadAll(imageResponse.Body)
+	if err != nil {
+		log.Println("Error reading profile image:", err)
+		http.Redirect(w, r, "/", http.StatusTemporaryRedirect)
+		return
 	}
 
-	buildSession(w, user.Email) // Create a session for the user
+	_, err = db.Exec(`
+    INSERT INTO users (username, email, provider, image)
+    VALUES (?, ?, 'google', ?)
+    ON CONFLICT(email) DO UPDATE SET username = ?, image = ?`,
+		user.Name, user.Email, imageBytes, user.Name, imageBytes)
+
+	if err != nil {
+		log.Println("Error inserting or updating user:", err)
+	}
+
+	buildSession(w, user.Name)
+
 	http.Redirect(w, r, "/home", http.StatusSeeOther)
+
 }
