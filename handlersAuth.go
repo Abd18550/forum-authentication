@@ -1,12 +1,27 @@
 package main
 
 import (
+	"encoding/json"
 	"io"
+	"log"
 	"net/http"
 	"time"
 
 	"github.com/google/uuid"
 	"golang.org/x/crypto/bcrypt"
+	"golang.org/x/oauth2"
+	"golang.org/x/oauth2/google"
+)
+
+var (
+	googleOauthConfig = oauth2.Config{
+		RedirectURL:  "http://localhost:3000/auth/google/callback",
+		ClientID:     "1091640840866-1b319f8u1liqi9mnugu2hgt7atvfrtrj.apps.googleusercontent.com", // Replace with your actual Client ID
+		ClientSecret: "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",                                       // Replace with your actual Client Secret
+		Scopes:       []string{"email", "profile"},
+		Endpoint:     google.Endpoint,
+	}
+	oauthStateString = "random" // Random string to protect against CSRF
 )
 
 var sessions = make(map[string]string)
@@ -30,6 +45,7 @@ func buildSession(w http.ResponseWriter, username string) {
 		Expires: time.Now().Add(1 * time.Hour).UTC(),
 	})
 }
+
 func registerPage(w http.ResponseWriter, r *http.Request) {
 	cookie, err := r.Cookie("session_token")
 	if err == nil && sessions[cookie.Value] != "" {
@@ -107,4 +123,50 @@ func logout(w http.ResponseWriter, r *http.Request) {
 		MaxAge: -1,
 	})
 	http.Redirect(w, r, "/login", http.StatusSeeOther)
+}
+
+func googleLogin(w http.ResponseWriter, r *http.Request) {
+	url := googleOauthConfig.AuthCodeURL(oauthStateString)
+	http.Redirect(w, r, url, http.StatusTemporaryRedirect)
+}
+
+func googleCallback(w http.ResponseWriter, r *http.Request) {
+	if r.FormValue("state") != oauthStateString {
+		http.Redirect(w, r, "/", http.StatusTemporaryRedirect)
+		return
+	}
+
+	code := r.FormValue("code")
+	token, err := googleOauthConfig.Exchange(oauth2.NoContext, code)
+	if err != nil {
+		http.Redirect(w, r, "/", http.StatusTemporaryRedirect)
+		return
+	}
+
+	client := googleOauthConfig.Client(oauth2.NoContext, token)
+	response, err := client.Get("https://www.googleapis.com/oauth2/v1/userinfo?alt=json")
+	if err != nil {
+		http.Redirect(w, r, "/", http.StatusTemporaryRedirect)
+		return
+	}
+	defer response.Body.Close()
+
+	var user struct {
+		Email string `json:"email"`
+		Name  string `json:"name"`
+	}
+	if err := json.NewDecoder(response.Body).Decode(&user); err != nil {
+		http.Redirect(w, r, "/", http.StatusTemporaryRedirect)
+		return
+	}
+
+	// Insert or update user in the database
+	_, err = db.Exec(`INSERT INTO users (email, username, provider) VALUES (?, ?, 'google')
+                      ON CONFLICT(email) DO UPDATE SET username = ?`, user.Name,user.Email, user.Name)
+	if err != nil {
+		log.Println(err)
+	}
+
+	buildSession(w, user.Email) // Create a session for the user
+	http.Redirect(w, r, "/home", http.StatusSeeOther)
 }

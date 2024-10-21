@@ -1,100 +1,144 @@
 <!DOCTYPE html>
 <html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Register</title>
-    <link rel="stylesheet" href="/static/authstyle.css">
-</head>
+    <link rel="stylesheet" href="/static/authstyle.css" />
+  </head>
 
-<body>
-    <section> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
-        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
-        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
-        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
-        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
-        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
-        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
-        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
-        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
-        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
-        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
-        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
-        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
-        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
-        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
-        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
-        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
-        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
-        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
-        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
-        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
-        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
-        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
-        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
-        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
-        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
-        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
-        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
-        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
-        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
-        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
-        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
-        <span></span> <span></span> <span></span> <span></span> <span></span>
-        <div class="signin">
-            <div class="content">
-                <h2>Register</h2>
-                {{if .}}
-                <p>{{.}}</p>
-                {{end}}
-                <form method="POST" action="/register" class="form" enctype="multipart/form-data">
-                    <div class="inputBox">
-                        <input type="text" id="username" name="username" required>
-                        <i>Username</i>
-                    </div>
-                    <div class="inputBox">
-                        <input type="email" id="email" name="email" required>
-                        <i>Email</i>
-                    </div>
-                    <div class="inputBox">
-                        <input type="password" id="password" name="password" required>
-                        <i>Password</i>
-                    </div>
-                    <div class="imageUp">
-                        <input type="file" id="image" name="image" accept="image/*" onchange="previewImage(event)">
-                        <label for="image">
-                            <p class="add-text">Add Profile Picture</p>
-                            <img name="img" id="img" src="https://cdn-icons-png.flaticon.com/512/3135/3135768.png"
-                                alt="Profile Preview">
-                            <p class="upload-message">Upload Image</p>
-                        </label>
-                    </div>
-                    <div class="inputBox">
-                        <input type="submit" value="Register">
-                    </div>
-                </form>
-                <div class="links">
-                    <p>Already have an account? <a href="/login">Login here</a></p>
-                </div>
+  <body>
+    <section>
+      <span></span> <span></span> <span></span> <span></span> <span></span>
+      <span></span> <span></span> <span></span> <span></span> <span></span>
+      <span></span> <span></span> <span></span> <span></span> <span></span>
+      <span></span> <span></span> <span></span> <span></span> <span></span>
+      <span></span> <span></span> <span></span> <span></span> <span></span>
+      <span></span> <span></span> <span></span> <span></span> <span></span>
+      <span></span> <span></span> <span></span> <span></span> <span></span>
+      <span></span> <span></span> <span></span> <span></span> <span></span>
+      <span></span> <span></span> <span></span> <span></span> <span></span>
+      <span></span> <span></span> <span></span> <span></span> <span></span>
+      <span></span> <span></span> <span></span> <span></span> <span></span>
+      <span></span> <span></span> <span></span> <span></span> <span></span>
+      <span></span> <span></span> <span></span> <span></span> <span></span>
+      <span></span> <span></span> <span></span> <span></span> <span></span>
+      <span></span> <span></span> <span></span> <span></span> <span></span>
+      <span></span> <span></span> <span></span> <span></span> <span></span>
+      <span></span> <span></span> <span></span> <span></span> <span></span>
+      <span></span> <span></span> <span></span> <span></span> <span></span>
+      <span></span> <span></span> <span></span> <span></span> <span></span>
+      <span></span> <span></span> <span></span> <span></span> <span></span>
+      <span></span> <span></span> <span></span> <span></span> <span></span>
+      <span></span> <span></span> <span></span> <span></span> <span></span>
+      <span></span> <span></span> <span></span> <span></span> <span></span>
+      <span></span> <span></span> <span></span> <span></span> <span></span>
+      <span></span> <span></span> <span></span> <span></span> <span></span>
+      <span></span> <span></span> <span></span> <span></span> <span></span>
+      <span></span> <span></span> <span></span> <span></span> <span></span>
+      <span></span> <span></span> <span></span> <span></span> <span></span>
+      <span></span> <span></span> <span></span> <span></span> <span></span>
+      <span></span> <span></span> <span></span> <span></span> <span></span>
+      <span></span> <span></span> <span></span> <span></span> <span></span>
+      <span></span> <span></span> <span></span> <span></span> <span></span>
+      <span></span> <span></span> <span></span> <span></span> <span></span>
+      <span></span> <span></span> <span></span> <span></span> <span></span>
+      <span></span> <span></span> <span></span> <span></span> <span></span>
+      <span></span> <span></span> <span></span> <span></span> <span></span>
+      <span></span> <span></span> <span></span> <span></span> <span></span>
+      <span></span> <span></span> <span></span> <span></span> <span></span>
+      <span></span> <span></span> <span></span> <span></span> <span></span>
+      <span></span> <span></span> <span></span> <span></span> <span></span>
+      <span></span> <span></span> <span></span> <span></span> <span></span>
+      <span></span> <span></span> <span></span> <span></span> <span></span>
+      <span></span> <span></span> <span></span> <span></span> <span></span>
+      <span></span> <span></span> <span></span> <span></span> <span></span>
+      <span></span> <span></span> <span></span> <span></span> <span></span>
+      <span></span> <span></span> <span></span> <span></span> <span></span>
+      <span></span> <span></span> <span></span> <span></span> <span></span>
+      <span></span> <span></span> <span></span> <span></span> <span></span>
+      <span></span> <span></span> <span></span> <span></span> <span></span>
+      <span></span> <span></span> <span></span> <span></span> <span></span>
+      <span></span> <span></span> <span></span> <span></span> <span></span>
+      <span></span> <span></span> <span></span> <span></span> <span></span>
+      <div class="signin">
+        <div class="content">
+          <h2>Register</h2>
+          {{if .}}
+          <p>{{.}}</p>
+          {{end}}
+          <form
+            method="POST"
+            action="/register"
+            class="form"
+            enctype="multipart/form-data"
+          >
+            <div class="inputBox">
+              <input type="text" id="username" name="username" required />
+              <i>Username</i>
             </div>
+            <div class="inputBox">
+              <input type="email" id="email" name="email" required />
+              <i>Email</i>
+            </div>
+            <div class="inputBox">
+              <input type="password" id="password" name="password" required />
+              <i>Password</i>
+            </div>
+            <div class="imageUp">
+              <input
+                type="file"
+                id="image"
+                name="image"
+                accept="image/*"
+                onchange="previewImage(event)"
+              />
+              <label for="image">
+                <p class="add-text">Add Profile Picture</p>
+                <img
+                  name="img"
+                  id="img"
+                  src="https://cdn-icons-png.flaticon.com/512/3135/3135768.png"
+                  alt="Profile Preview"
+                />
+                <p class="upload-message">Upload Image</p>
+              </label>
+            </div>
+            <div class="inputBox">
+              <input type="submit" value="Register" />
+            </div>
+          </form>
+
+          <!-- Google Login Button -->
+          <div class="google-login">
+            <a href="/auth/google" class="google-btn">
+              <img
+                src="https://developers.google.com/identity/images/g-logo.png"
+                alt="Google Logo"
+              />
+              Login with Google
+            </a>
+          </div>
+
+          <div class="links">
+            <p>Already have an account? <a href="/login">Login here</a></p>
+          </div>
         </div>
+      </div>
     </section>
-</body>
-<script>
+  </body>
+  <script>
     function previewImage(event) {
-        const file = event.target.files[0];
-        const img = document.getElementById('img');
+      const file = event.target.files[0];
+      const img = document.getElementById("img");
 
-        const reader = new FileReader();
+      const reader = new FileReader();
 
-        reader.onload = function (e) {
-            img.src = e.target.result;
-        }
+      reader.onload = function (e) {
+        img.src = e.target.result;
+      };
 
-        reader.readAsDataURL(file);
-
+      reader.readAsDataURL(file);
     }
-</script>
-
+  </script>
 </html>

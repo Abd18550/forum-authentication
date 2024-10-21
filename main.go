@@ -25,10 +25,12 @@ func main() {
 	http.HandleFunc("/Categories", FilterCategories)
 	http.HandleFunc("/MyPosts", myPosts)
 	http.HandleFunc("/MyLikedPosts", likedPosts)
-	
+	http.HandleFunc("/auth/google", googleLogin)
+    http.HandleFunc("/auth/google/callback", googleCallback)
 	http.HandleFunc("/", homePage)
 
-	fmt.Println("Server is running on https://localhost:443")
-
-	tlsSecurity()
+	// fmt.Println("Server is running on https://localhost:443")
+	fmt.Println("Server is running on http://localhost:3000")
+    http.ListenAndServe(":3000", nil)
+	// tlsSecurity()
 }

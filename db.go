@@ -22,8 +22,9 @@ CREATE TABLE IF NOT EXISTS users (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     username TEXT NOT NULL UNIQUE,
     email TEXT NOT NULL UNIQUE,
-    password TEXT NOT NULL,
-    image BLOB
+    password TEXT,
+    image BLOB,
+    provider TEXT NOT NULL DEFAULT 'local' -- to track if user is 'google' or 'local'
 );
 CREATE TABLE IF NOT EXISTS posts (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
