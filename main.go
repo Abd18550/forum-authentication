@@ -27,6 +27,9 @@ func main() {
 	http.HandleFunc("/MyLikedPosts", likedPosts)
 	http.HandleFunc("/auth/google", googleLogin)
     http.HandleFunc("/auth/google/callback", googleCallback)
+	
+	http.HandleFunc("/auth/github", githubLogin)
+    http.HandleFunc("/auth/github/callback", githubCallback)
 	http.HandleFunc("/", homePage)
 
 	fmt.Println("Server is running on http://localhost:3000")
